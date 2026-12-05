@@ -1,0 +1,318 @@
+Matrix Idle Monitor
+
+Introduction
+
+    Hello and welcome!
+
+    I would like to introduce you to Matrix Idle Monitor, a personal screensaver whose source code is freely available.
+    You are allowed to use, modify, and reuse this code for your own projects.
+    If you simply want to install and use the screensaver, all the necessary instructions, 
+    from creating the executable to launching it automatically, can be found in Chapter III. 
+    You can therefore go directly to that chapter.
+    However, I recommend reading the previous chapters. 
+    They will help you better understand how the application works 
+    and allow you to customize the animation’s appearance, speed, duration, colors, and many other settings.
+
+    This guide is divided into three chapters:
+
+    Chapter I: presentation, design, operation, and testing;
+    Chapter II: customization of the settings;
+    Chapter III: installation and automatic launch.
+
+Chapter I: Presentation and Operation
+
+    1. Development Environment
+
+    The application was developed and tested on Linux Ubuntu 26.04.1 LTS, Resolute Raccoon.
+    The display server used is Wayland. It caused several difficulties, particularly when trying to:
+
+    manage window transparency;
+    position the windows precisely;
+    display a different window on each screen when a multi-monitor setup is detected.
+
+    The current version is not yet designed to work correctly on Windows.
+    However, a compatible version may be developed later depending on user requests and future improvements made to the project.
+
+    2. How It Works
+
+    The purpose of the application is to replace the standard screensaver and sleep management system used by the desktop environment.
+    Each time you log in, the application automatically starts in the background. It then monitors the user’s inactivity time.
+    When the mouse and keyboard have not been used for a defined period, the Matrix effect starts on the detected screens.
+    When the user becomes active again, the animation stops and the windows close.
+    To change the inactivity duration, colors, speed, or appearance of the animation, see Chapter II.
+
+    3. Resource Consumption
+
+    The values below are based on measurements taken during my tests.
+    They may vary depending on the computer, the number of screens, the resolution being used, and the selected settings.
+    When the program monitors inactivity
+
+    When the application is running in the background and monitoring mouse activity:
+
+        RAM: approximately 33.67 MB;
+        CPU: approximately 0% during the measurement;
+        Battery: no significant increase in battery consumption was observed during the tests.
+        When the Matrix animation is displayed
+
+    When the Matrix effect windows are open:
+
+        RAM: approximately 111.63 MB;
+        CPU: approximately 0% during the measurement;
+        Total power consumption: an increase of approximately 5 to 10 W was observed.
+
+    Please note that this increase is an approximate measurement of the computer’s total power consumption. 
+    It does not necessarily represent the exact power consumption of the program alone.
+
+    4. Test Conclusion
+
+    When the application is only monitoring inactivity, it uses very few resources.
+    Resource consumption increases when the Matrix windows are displayed because the program must continuously update the characters, 
+    their positions, their colors, and their transparency on one or more screens.
+
+Chapter II: Customizing the Application
+
+    In this chapter, we will see how to modify the application’s main settings.
+    Start by downloading the source code and placing it in a specific folder.
+    Then open the Python file in the code editor of your choice, such as Visual Studio Code.
+    The customization variables can be found around lines 199 to 206. The exact line numbers may change depending on the version of the program.
+    The timing settings can be found on lines 252 and 94.
+
+    CHARS
+
+        This variable contains all the characters that can be randomly selected to create the Matrix effect.
+        You can replace these characters with any characters you want.
+        Type: str
+
+        Example:
+
+            CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+    TAILLE_CASE
+
+        This variable defines the spacing between characters.
+        Its value must be adjusted according to the font size defined in FONT.
+        If the value is too low, the characters may overlap. If it is too high, the characters will be spaced too far apart.
+
+        Type: int
+
+    FONT
+
+        This variable defines the font and the size of the characters displayed on the screen.
+
+        Type: Depending on the structure used in the program, for example a dict or a Qt font object.
+
+    DUREE_LETTRE
+
+        This variable defines how long the characters remain visible before disappearing.
+
+        Type: int
+
+    VITESSE
+
+        This variable defines the movement and refresh speed of the characters.
+
+        Type: int
+
+    TRANSPARENCE_FOND
+
+        This variable defines the transparency level of the window background.
+
+        Type: int or float, depending on the format used in the program.
+
+    COULEUR_FOND
+
+        This variable defines the color and transparency of the background.
+        It uses the following structure:
+
+            COULEUR_FOND = [red, green, blue, transparency]
+
+        The red, green, and blue components define the color. The last value defines the transparency.
+
+        Type: list
+
+    TRANSPARENCE_TEXTE
+
+        This variable defines the transparency level of the characters.
+
+        Type: int
+
+    COULEUR_TEXTE
+
+        This variable defines the different colors used to display the characters.
+        The lumineux color is used when a character first appears. It creates a glowing effect when the character is created:
+
+            "lumineux": (red, green, blue, intensity)
+
+        The suite color is then used while the character is displayed and gradually disappears:
+
+            "suite": (red, green, blue)
+
+    Comments are also included in the code to help you understand the different variables and functions.
+
+Chapter III: Installation and Use
+
+    Follow the steps below to install and use the application.
+    You will need Python 3, preferably inside a virtual environment.
+    The project was tested with Python 3.13, but its compatibility with other versions depends on the libraries and functions used.
+    Since the application was developed for Linux, the following instructions use Linux commands.
+    However, you are free to adapt the code in order to create a Windows-compatible version.
+
+    Step 1: Check the Python Installation
+
+        In the terminal, check the installed Python version:
+
+            python3 --version
+
+        If you are using a virtual environment, activate it with:
+
+            source ~/path/to/your/venv/bin/activate
+
+            For example:
+
+                source ~/venv/bin/activate
+
+        You can also create a new virtual environment:
+
+            python3 -m venv ~/venv
+            source ~/venv/bin/activate
+
+    Step 2: Install the Dependencies
+
+        First, update pip:
+
+            python -m pip install --upgrade pip
+
+        Then install the required external modules:
+
+            python -m pip install PyQt6 pyinstaller
+
+        You do not need to install the following modules separately:
+
+            os
+            sys
+            time
+            random
+            subprocess
+
+        They are part of Python’s standard library and are already included with Python.
+        If the project uses other external libraries, you will also need to install them.
+
+    Step 3: Download and Compile the Application
+
+        Download the source code from GitHub, then place it in a folder.
+        In the terminal, navigate to the folder containing the Python file:
+
+            cd /path/to/your/code
+
+        Activate your virtual environment if necessary:
+
+            source ~/path/to/your/venv/bin/activate
+
+        Then create the executable using PyInstaller:
+
+            pyinstaller --onefile --windowed program_name.py
+
+        The --onefile option packages the application into a single executable file.
+        The --windowed option prevents an additional terminal window from opening when the graphical application starts.
+
+        After compilation, several items will be created:
+
+            build/
+            dist/
+            program_name.spec
+
+        The final executable will be located in the following folder:
+
+            dist/
+
+        You can keep only the executable contained in the dist folder, then move it to the folder of your choice.
+        Before deleting Python, the source code, or the virtual environment, 
+        make sure that the executable works correctly and that all required resources are present.
+
+    Step 4: Launch the Application Automatically
+
+        First, check whether the autostart folder exists:
+
+            ls ~/.config/autostart
+
+        If it does not exist, create it:
+
+            mkdir -p ~/.config/Autostart
+
+        Then create a .desktop file:
+
+            nano ~/.config/autostart/matrix.desktop
+
+        In Nano, add the following content:
+
+            [Desktop Entry]
+            Type=Application
+            Name=Matrix Idle Monitor
+            Exec=/absolute/path/to/the/application
+            Terminal=false
+            X-GNOME-Autostart-enabled=true
+
+        Replace this line:
+
+            Exec=/absolute/path/to/the/application
+
+        with the actual path to your executable.
+        For example:
+
+            Exec=/home/naelubuntu/Parametre_Perso/Matrix_Veille/Matrix
+
+        You can check the full path of the executable with:
+
+            realpath Matrix
+
+        In Nano, save the file using the following keyboard shortcuts:
+            Press Ctrl + O to save;
+            press Enter to confirm the file name;
+            press Ctrl + X to exit Nano.
+
+        Check that the file was created correctly:
+
+            cat ~/.config/autostart/matrix.desktop
+
+        Also make sure that the executable has permission to run:
+
+            chmod +x /absolute/path/to/the/application
+
+        Then restart your computer, or log out and log back in.
+        The application should now start automatically.
+
+        - Modifying the Application After Installation
+
+            If you want to modify the settings:
+
+                modify the source code;
+                recreate the executable using PyInstaller;
+                test the new executable;
+                stop the previous version if it is still running;
+                replace the old executable with the new one.
+
+            If you keep exactly the same file name and path, you should not normally need to modify the matrix.desktop file.
+            To remove the application from the automatic startup list:
+
+                rm ~/.config/autostart/matrix.desktop
+
+            To disable it without deleting the file, open it:
+
+                nano ~/.config/autostart/matrix.desktop
+
+            Then replace:
+
+                X-GNOME-Autostart-enabled=true
+
+            with:
+
+                X-GNOME-Autostart-enabled=false
+
+
+Acknowledgements
+
+    Thank you very much for downloading and using my application!
+    I hope you enjoy this screensaver and that you can easily customize it according to your preferences.
+    Feel free to modify the code, experiment with the settings, and suggest improvements.
+
+See you soon!
