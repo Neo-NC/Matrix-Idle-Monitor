@@ -1,6 +1,5 @@
 <img width="1920" height="1080" alt="Capture d’écran du 2026-12-05 15-29-05" src="images/Capture d’écran du 2026-12-05 15-29-05.png" />
 
-![Screenshot of a comment on a GitHub issue showing an image, added in the Markdown, of an Octocat smiling and raising a tentacle.](images/Capture d’écran du 2026-12-05 15-29-05.png)
 
 # **Matrix Idle Monitor**
 
@@ -49,3 +48,7 @@ l’effet Matrix se lance sur les écrans détectés.
 Lorsque l’utilisateur reprend son activité, 
 l’animation s’arrête et les fenêtres se ferment.
 Pour modifier la durée d’inactivité, les couleurs, la vitesse ou l’apparence de l’animation, consultez le chapitre II.
+
+![gidf](images/matrix.gif)
+
+nael
