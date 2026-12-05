@@ -23,3 +23,27 @@ Chapitre III : installation et lancement automatique
 
 
 ## Chapitre I : Présentation et fonctionnement
+
+### 1. Environnement de développement
+
+L’application a été développée et testée sous Linux Ubuntu 26.04.1 LTS, Resolute Raccoon.
+Le gestionnaire d’affichage utilisé est Wayland. Celui-ci a posé plusieurs difficultés, notamment pour :
+
+- gérer la transparence des fenêtres
+- positionner précisément les fenêtres
+- afficher une fenêtre différente sur chaque écran lorsqu’un environnement multi-écrans est détecté.
+
+La version actuelle n’est pas encore prévue pour fonctionner correctement sous Windows. 
+Cependant, une version compatible pourra être développée ultérieurement 
+en fonction des demandes et des améliorations apportées au projet.
+
+### 2. Principe de fonctionnement
+
+Le principe de l’application est de remplacer le système classique de mise en veille de l’environnement utilisé.
+À chaque ouverture de session, l’application se lance automatiquement en arrière-plan. 
+Elle surveille alors le temps d’inactivité de l’utilisateur.
+Lorsque la souris et le clavier n’ont pas été utilisés pendant une durée définie, 
+l’effet Matrix se lance sur les écrans détectés.
+Lorsque l’utilisateur reprend son activité, 
+l’animation s’arrête et les fenêtres se ferment.
+Pour modifier la durée d’inactivité, les couleurs, la vitesse ou l’apparence de l’animation, consultez le chapitre II.
