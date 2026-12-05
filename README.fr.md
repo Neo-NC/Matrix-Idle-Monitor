@@ -15,6 +15,6 @@ et de personnaliser l’apparence de l’animation, sa vitesse, sa durée, ses c
 
 <ins>Ce guide est composé de trois chapitres :</ins>
 
-Chapitre I : présentation, conception, fonctionnement et tests\
-Chapitre II : personnalisation des paramètres\
-Chapitre III : installation et lancement automatique\
+   Chapitre I : présentation, conception, fonctionnement et tests\
+   Chapitre II : personnalisation des paramètres\
+   Chapitre III : installation et lancement automatique
